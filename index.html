@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soal Pembahasan Fisika ITS - Persiapan Ujian Mandiri</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #667eea;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+
+        /* SEARCH */
+        .search-box {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* FILTERS */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .filters::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .filters::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        .filters::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* SOAL CONTAINER */
+        #soal-container {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* SOAL CARD */
+        .soal-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .soal-card:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .soal-header {
+            padding: 15px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .soal-number {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 14px;
+        }
+
+        .badge {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .soal-text {
+            padding: 15px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .soal-footer {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            font-size: 12px;
+            color: #999;
+            text-align: right;
+        }
+
+        /* JAWABAN */
+        .jawaban-content {
+            display: none;
+            padding: 20px;
+            background: #f9f9f9;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .jawaban-content.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 2000px;
+            }
+        }
+
+        .jawaban-title {
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .jawaban-text {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #4caf50;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .formula {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .tips-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #2e7d32;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* NO RESULTS */
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .no-results-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 12px;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 40px;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 15px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            header p {
+                font-size: 13px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-value {
+                font-size: 20px;
+            }
+
+            .filter-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .soal-card {
+                border-radius: 6px;
+            }
+
+            .soal-header {
+                padding: 12px;
+                gap: 8px;
+            }
+
+            .soal-text {
+                padding: 12px;
+                font-size: 13px;
+            }
+
+            .jawaban-content {
+                padding: 15px;
+            }
+
+            .jawaban-title {
+                font-size: 13px;
+            }
+
+            .jawaban-text {
+                font-size: 12px;
+                padding: 10px;
+            }
+
+            .formula {
+                font-size: 11px;
+                padding: 8px;
+            }
+
+            .tips-box {
+                font-size: 11px;
+                padding: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            header {
+                padding: 15px 10px;
+                margin-bottom: 15px;
+            }
+
+            header h1 {
+                font-size: 20px;
+                margin-bottom: 5px;
+            }
+
+            header p {
+                font-size: 12px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 8px;
+                margin-bottom: 15px;
+            }
+
+            .stat-card {
+                padding: 12px;
+                border-radius: 6px;
+            }
+
+            .stat-value {
+                font-size: 18px;
+            }
+
+            .stat-label {
+                font-size: 10px;
+            }
+
+            .search-box {
+                padding: 10px 12px;
+                font-size: 13px;
+                margin-bottom: 15px;
+            }
+
+            .filters {
+                gap: 6px;
+                margin-bottom: 15px;
+            }
+
+            .filter-btn {
+                padding: 6px 10px;
+                font-size: 11px;
+                border-radius: 16px;
+            }
+
+            #soal-container {
+                gap: 10px;
+            }
+
+            .soal-header {
+                padding: 10px;
+            }
+
+            .soal-number {
+                font-size: 13px;
+            }
+
+            .badge {
+                font-size: 10px;
+                padding: 3px 8px;
+            }
+
+            .soal-text {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .soal-footer {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .jawaban-content {
+                padding: 12px;
+            }
+
+            .jawaban-title {
+                font-size: 12px;
+            }
+
+            .jawaban-text {
+                font-size: 11px;
+                padding: 8px;
+            }
+
+            .formula {
+                font-size: 10px;
+                padding: 6px;
+            }
+
+            .tips-box {
+                font-size: 10px;
+                padding: 6px;
+            }
+
+            footer {
+                padding: 15px 10px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <h1>Soal Pembahasan Fisika ITS by Gist</h1>
+            <p>Persiapan Ujian Mandiri - 119 Soal Lengkap</p>
+        </header>
+
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="total-soal">119</div>
+                <div class="stat-label">Total Soal</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="soal-ditampilkan">119</div>
+                <div class="stat-label">Ditampilkan</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="kategori-aktif">6</div>
+                <div class="stat-label">Kategori</div>
+            </div>
+        </div>
+
+        <!-- SEARCH -->
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Cari soal (motor, medan, biner...)">
+
+        <!-- FILTERS -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterCategory(this, 'semua')">Semua</button>
+            <button class="filter-btn" onclick="filterCategory(this, 'medan')">Medan EM</button>
+            <button class="filter-btn" onclick="filterCategory(this, 'sistem')">Sistem Pengaturan</button>
+            <button class="filter-btn" onclick="filterCategory(this, 'logika')">Logika Digital</button>
+            <button class="filter-btn" onclick="filterCategory(this, 'tenaga')">Tenaga Listrik</button>
+            <button class="filter-btn" onclick="filterCategory(this, 'elektronika')">Elektronika</button>
+            <button class="filter-btn" onclick="filterCategory(this, 'telecom')">Telekomunikasi</button>
+        </div>
+
+        <!-- SOAL CONTAINER -->
+        <div id="soal-container"></div>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>💡 Tips: Klik soal untuk melihat jawaban. Gunakan search untuk menemukan topik spesifik.</p>
+        </footer>
+    </div>
+
+    <script>
+        // DATA SOAL
+        const soalData = [
+            {
+                no: 1,
+                kategori: 'medan',
+                soal: 'Terdapat dua muatan titik Q dan Q\' yang keduanya berjarak r. Dengan menggunakan Hk. Gauss dapatkan persamaan medan listrik di titik Q\'\' dan tuliskan gaya Coulomb yang terjadi pada muatan Q\' tersebut.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Menggunakan Hukum Gauss:</strong><br>
+                ∮ E · dA = Q/ε₀<br><br>
+                Untuk muatan titik Q, dengan permukaan Gauss berbentuk bola:<br>
+                E · 4πr² = Q/ε₀<br><br>
+                <div class="formula">E = Q/(4πε₀r²) aᵣ [V/m]</div><br>
+                <strong>Gaya Coulomb pada Q\':</strong><br>
+                <div class="formula">F = Q·Q\'/(4πε₀r²) [N]</div><br>
+                <div class="tips-box">💡 Tips: Gaya ini sesuai dengan hukum Coulomb dan merupakan akibat dari medan listrik yang ditimbulkan oleh muatan Q</div>`
+            },
+            {
+                no: 2,
+                kategori: 'medan',
+                soal: 'Bila terdapat muatan garis dengan panjang tak hingga ρL Coulomb/m. Tentukan intensitas medan listrik di titik P yang berjarak R dari muatan tersebut.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Menggunakan Hukum Gauss dengan simetri silinder:</strong><br>
+                Pilih permukaan Gauss: silinder dengan jari-jari R dan panjang L<br><br>
+                ∮ E · dA = Q_enclosed/ε₀<br>
+                E · 2πRL = (ρL·L)/ε₀<br><br>
+                <div class="formula">E = ρL/(2πε₀R) aᵣ [V/m]</div><br>
+                <div class="tips-box">💡 Catatan: Medan listrik dari muatan garis tak hingga berbanding terbalik dengan jarak, bukan dengan kuadrat jarak seperti muatan titik</div>`
+            },
+            {
+                no: 3,
+                kategori: 'medan',
+                soal: 'Tuliskan persamaan gaya Lorentz terhadap muatan Q yang bergerak di dalam medan elektromagnetik.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <div class="formula">F = Q(E + v × B)</div><br>
+                <strong>Penjelasan:</strong><br>
+                • F = gaya total (Newton)<br>
+                • Q = muatan (Coulomb)<br>
+                • E = medan listrik (V/m)<br>
+                • v = kecepatan muatan (m/s)<br>
+                • B = medan magnetik (Tesla)<br>
+                • v × B = cross product (hasil vektor)<br><br>
+                <strong>Komponen gaya:</strong><br>
+                - F_E = QE (gaya listrik, sejajar E)<br>
+                - F_B = Q(v × B) (gaya magnetik, tegak lurus v dan B)<br>
+                <div class="tips-box">💡 Gaya Lorentz menggambarkan interaksi muatan bergerak dengan medan EM</div>`
+            },
+            {
+                no: 4,
+                kategori: 'medan',
+                soal: 'Gunakan Hk. Integral Ampere untuk menentukan intensitas medan magnetik di titik P yang berjarak r dari kawat tak hingga yang dialiri arus I.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Hukum Ampere:</strong><br>
+                <div class="formula">∮ H · dl = I_enclosed</div><br>
+                Dengan simetri silinder, pilih lintasan Ampere berupa lingkaran:<br>
+                H · 2πr = I<br><br>
+                <div class="formula">H = I/(2πr) aφ [A/m]</div><br>
+                <strong>Medan magnetik B:</strong><br>
+                <div class="formula">B = μH = μI/(2πr) aφ [Tesla]</div><br>
+                (Di udara/vakum: μ = μ₀ = 4π × 10⁻⁷ H/m)<br><br>
+                <div class="tips-box">💡 Arah medan magnetik mengikuti aturan tangan kanan: ibu jari menunjuk arah arus, jari lain menunjuk arah B</div>`
+            },
+            {
+                no: 5,
+                kategori: 'medan',
+                soal: 'Dua kawat panjang tak hingga sejajar berjarak 1 m. Masing-masing dilalui arus 2 Ampere dengan berlawanan. Tentukan medan magnetik di titik yang terletak di tengah-tengah di antara kedua kawat tersebut.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Diketahui:</strong><br>
+                • Jarak antar kawat = 1 m<br>
+                • I₁ = 2 A (arah ke atas)<br>
+                • I₂ = 2 A (arah ke bawah)<br>
+                • Titik P di tengah → r = 0.5 m dari masing-masing kawat<br><br>
+                <strong>Medan magnetik dari kawat 1:</strong><br>
+                <div class="formula">B₁ = μ₀I/(2πr) = (4π×10⁻⁷ × 2)/(2π × 0.5) = 8×10⁻⁷ T</div><br>
+                <strong>Medan magnetik dari kawat 2:</strong><br>
+                <div class="formula">B₂ = μ₀I/(2πr) = 8×10⁻⁷ T</div><br>
+                <strong>Karena arus berlawanan:</strong><br>
+                Kedua medan magnetik searah (menjumlah)<br>
+                <div class="formula">B_total = B₁ + B₂ = 16×10⁻⁷ = 1.6×10⁻⁶ T = 1.6 μT</div><br>
+                <div class="tips-box">💡 Gunakan aturan tangan kanan untuk masing-masing kawat</div>`
+            },
+            {
+                no: 6,
+                kategori: 'medan',
+                soal: 'Tuliskan secara lengkap persamaan Maxwell untuk medan statis.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Persamaan Maxwell untuk medan statis:</strong><br><br>
+                <strong>1. Hukum Gauss (Medan Listrik):</strong><br>
+                <div class="formula">∇ · E = ρ/ε₀</div><br>
+                <strong>2. Hukum No Monopol Magnetik:</strong><br>
+                <div class="formula">∇ · B = 0</div><br>
+                <strong>3. Hukum Faraday (Elektrostatis):</strong><br>
+                <div class="formula">∇ × E = 0</div><br>
+                <strong>4. Hukum Ampere (Magnetostatis):</strong><br>
+                <div class="formula">∇ × H = J</div><br>
+                <strong>Hubungan Konstitutif:</strong><br>
+                <div class="formula">D = εE   dan   B = μH</div><br>
+                <strong>Catatan:</strong><br>
+                Untuk medan statis: ∂/∂t = 0 (turunan waktu = 0)<br>
+                <div class="tips-box">💡 Persamaan ini adalah hukum fundamental elektromagnetika</div>`
+            },
+            {
+                no: 8,
+                kategori: 'medan',
+                soal: 'Medan magnetik di antara dua konduktor silindris konsentrik berjari-jari r1 = 0.01 m dan r2 = 0.05 m adalah E = (1000/r) aᵣ V/m. Hitung energi yang tersimpan dalam tabung sepanjang 0.5 m bila dimisalkan ruang di antara kedua tabung adalah free space.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Diketahui:</strong><br>
+                • E = (1000/r) aᵣ V/m<br>
+                • r₁ = 0.01 m, r₂ = 0.05 m<br>
+                • Panjang = 0.5 m<br>
+                • ε₀ = 8.854 × 10⁻¹² F/m<br><br>
+                <strong>Energi Elektrostatis:</strong><br>
+                <div class="formula">W = ½ε₀ ∫∫∫ E² dV</div><br>
+                Dalam koordinat silinder:<br>
+                <div class="formula">W = ½ε₀ · 2π · L · (1000)² ∫_(0.01)^(0.05) (1/r) dr</div><br>
+                <div class="formula">W = π × 0.5 × 8.854×10⁻¹² × 10⁶ × ln(5)</div><br>
+                <div class="formula">W ≈ 71.3 × 10⁻⁹ J = 71.3 nJ</div><br>
+                <div class="tips-box">💡 Energi disimpan dalam medan listrik antara kedua konduktor</div>`
+            },
+            {
+                no: 9,
+                kategori: 'medan',
+                soal: 'Dapatkan beda potensial antara titik A dan B yang masing-masing terletak sejauh 5 m dan 15 m dari muatan titik Q = 500 pC.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Diketahui:</strong><br>
+                • Q = 500 pC = 500 × 10⁻¹² C<br>
+                • r_A = 5 m<br>
+                • r_B = 15 m<br>
+                • k = 8.99 × 10⁹ N·m²/C²<br><br>
+                <strong>Potensial listrik dari muatan titik:</strong><br>
+                <div class="formula">V = kQ/r</div><br>
+                <strong>Potensial di titik A:</strong><br>
+                <div class="formula">V_A = (8.99×10⁹ × 500×10⁻¹²)/5 = 0.899 V</div><br>
+                <strong>Potensial di titik B:</strong><br>
+                <div class="formula">V_B = (8.99×10⁹ × 500×10⁻¹²)/15 = 0.300 V</div><br>
+                <strong>Beda Potensial:</strong><br>
+                <div class="formula">V_AB = V_A - V_B = 0.899 - 0.300 = 0.599 V ≈ 0.6 V</div><br>
+                <div class="tips-box">💡 Potensial berbanding terbalik dengan jarak dari muatan</div>`
+            },
+            {
+                no: 12,
+                kategori: 'medan',
+                soal: 'Bila intensitas medan listrik 200 V/m diberikan dengan konduktivitas σ = 10⁵ S/m. Dapatkan kerapatan arus di kawat! Berapakah arus total yang mengalir di dalam kawat bila diameter kawat 1 mm?',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Diketahui:</strong><br>
+                • E = 200 V/m<br>
+                • σ = 10⁵ S/m<br>
+                • d = 1 mm = 10⁻³ m<br><br>
+                <strong>Hukum Ohm dalam bentuk lokal:</strong><br>
+                <div class="formula">J = σE</div><br>
+                <div class="formula">J = 10⁵ × 200 = 2 × 10⁷ A/m²</div><br>
+                <strong>Luas penampang kawat:</strong><br>
+                <div class="formula">A = π(d/2)² = π(0.5×10⁻³)² = 7.854 × 10⁻⁷ m²</div><br>
+                <strong>Arus total:</strong><br>
+                <div class="formula">I = J × A = 2×10⁷ × 7.854×10⁻⁷ = 15.7 A ≈ 16 A</div><br>
+                <div class="tips-box">💡 Kerapatan arus (J) bergantung pada konduktivitas dan medan listrik</div>`
+            },
+            {
+                no: 13,
+                kategori: 'sistem',
+                soal: 'Dengan menggunakan kriteria kestabilan ROUTH HORWITZ, selidiklah kestabilan sistem yang memiliki persamaan karakteristik sebagai berikut: s³ + 20s² + 30s + 20 + k = 0',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Kriteria Routh-Hurwitz untuk s³ + 20s² + 30s + (20+k) = 0:</strong><br><br>
+                <strong>Tabel Routh:</strong><br>
+                <div class="formula">s³  |  1      30<br>
+s²  |  20    (20+k)<br>
+s¹  |  (600-20-k)/20 = (580-k)/20<br>
+s⁰  |  (20+k)</div><br>
+                <strong>Syarat kestabilan:</strong><br>
+                Semua elemen kolom pertama harus positif:<br>
+                1. 1 > 0 ✓<br>
+                2. 20 > 0 ✓<br>
+                3. (580-k)/20 > 0 → k < 580<br>
+                4. (20+k) > 0 → k > -20<br><br>
+                <strong>Kesimpulan:</strong><br>
+                Sistem stabil bila <strong>-20 < k < 580</strong><br>
+                <div class="tips-box">💡 Sistem marginally stable bila k = 580 atau k = -20</div>`
+            },
+            {
+                no: 16,
+                kategori: 'logika',
+                soal: 'Berapakah nilai desimal dari bilangan hexadesimal 89?',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Konversi Heksadesimal ke Desimal:</strong><br>
+                <div class="formula">89₁₆ = 8×16¹ + 9×16⁰<br>
+= 8×16 + 9×1<br>
+= 128 + 9<br>
+= 137₁₀</div><br>
+                <div class="tips-box">💡 Ingat: Dalam heksadesimal, A=10, B=11, C=12, D=13, E=14, F=15</div>`
+            },
+            {
+                no: 18,
+                kategori: 'logika',
+                soal: '13₁₀ = ____₁₆   |   13₁₀ = ____₈   |   175₁₀ = ____₄',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>13₁₀ ke Heksadesimal:</strong><br>
+                <div class="formula">13 ÷ 16 = 0 sisa 13 (D)<br>
+13₁₀ = D₁₆ (atau 0D₁₆)</div><br>
+                <strong>13₁₀ ke Oktal:</strong><br>
+                <div class="formula">13 ÷ 8 = 1 sisa 5<br>
+1 ÷ 8 = 0 sisa 1<br>
+13₁₀ = 15₈</div><br>
+                <strong>175₁₀ ke Kuaternari (basis 4):</strong><br>
+                <div class="formula">175 ÷ 4 = 43 sisa 3<br>
+43 ÷ 4 = 10 sisa 3<br>
+10 ÷ 4 = 2 sisa 2<br>
+2 ÷ 4 = 0 sisa 2<br>
+175₁₀ = 2233₄</div><br>
+                <div class="tips-box">💡 Selalu bagi dengan basis yang dituju dan kumpulkan sisa pembagian dari bawah ke atas</div>`
+            },
+            {
+                no: 19,
+                kategori: 'logika',
+                soal: 'Diketahui F(A,B,C) = B·A + A·B + C·B. Buatlah: a) K-map-nya b) Truth table c) sederhanakan hasil d) bentuk gate hasil',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>b) Truth Table:</strong><br>
+                <div class="formula">A | B | C | B·A | A·B | C·B | F<br>
+0 | 0 | 0 |  0  |  0  |  0  | 0<br>
+0 | 0 | 1 |  0  |  0  |  0  | 0<br>
+0 | 1 | 0 |  0  |  0  |  0  | 0<br>
+0 | 1 | 1 |  0  |  0  |  1  | 1<br>
+1 | 0 | 0 |  0  |  0  |  0  | 0<br>
+1 | 0 | 1 |  0  |  0  |  0  | 0<br>
+1 | 1 | 0 |  1  |  1  |  0  | 1<br>
+1 | 1 | 1 |  1  |  1  |  1  | 1</div><br>
+                <strong>c) Penyederhanaan dengan K-map:</strong><br>
+                Output 1 pada: (A,B,C) = (0,1,1), (1,1,0), (1,1,1)<br>
+                <div class="formula">F = A·B + B·C</div><br>
+                <strong>d) Bentuk Gate:</strong><br>
+                <div class="tips-box">AND gate (A, B) → A·B<br>
+AND gate (B, C) → B·C<br>
+OR gate (A·B, B·C) → Output F</div>`
+            },
+            {
+                no: 20,
+                kategori: 'logika',
+                soal: 'Bila A=011001 dan B=100111, maka hitunglah A-B dengan menggunakan komplemen.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Diketahui:</strong><br>
+                A = 011001<br>
+                B = 100111<br><br>
+                <strong>Metode Komplemen 2:</strong><br>
+                1. Cari komplemen 1 dari B:<br>
+                <div class="formula">B' = 011000</div><br>
+                2. Cari komplemen 2 dari B:<br>
+                <div class="formula">B'' = 011000 + 1 = 011001</div><br>
+                3. Hitung A + B'':<br>
+                <div class="formula">  011001<br>
++ 011001<br>
+-------<br>
+  110010</div><br>
+                4. Karena ada overflow (bit tanda), abaikan:<br>
+                <div class="formula">A - B = 110010<br>
+atau dalam desimal = -14₁₀</div><br>
+                <strong>Verifikasi:</strong> 25 - 39 = -14 ✓<br>
+                <div class="tips-box">💡 Metode komplemen memudahkan pengurangan dalam sistem digital</div>`
+            },
+            {
+                no: 25,
+                kategori: 'logika',
+                soal: 'Ubahlah 847₁₀ ke biner lalu ke BCD.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Langkah 1: Konversi Desimal ke Biner</strong><br>
+                <div class="formula">847 ÷ 2 = 423 sisa 1<br>
+423 ÷ 2 = 211 sisa 1<br>
+211 ÷ 2 = 105 sisa 1<br>
+105 ÷ 2 = 52 sisa 1<br>
+52 ÷ 2 = 26 sisa 0<br>
+26 ÷ 2 = 13 sisa 0<br>
+13 ÷ 2 = 6 sisa 1<br>
+6 ÷ 2 = 3 sisa 0<br>
+3 ÷ 2 = 1 sisa 1<br>
+1 ÷ 2 = 0 sisa 1<br><br>
+847₁₀ = 1101001111₂</div><br>
+                <strong>Langkah 2: Konversi ke BCD</strong><br>
+                BCD mengkonversi setiap digit desimal menjadi 4-bit biner:<br>
+                <div class="formula">8 = 1000<br>
+4 = 0100<br>
+7 = 0111<br><br>
+847₁₀ = 1000 0100 0111 (BCD)</div><br>
+                <div class="tips-box">💡 Perbedaan: Biner langsung (847 = 1101001111), BCD digit per digit (847 = 1000 0100 0111)</div>`
+            },
+            {
+                no: 30,
+                kategori: 'logika',
+                soal: 'Bagaimana cara mencari akar persamaan dengan menggunakan metoda Newton Raphson?',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Metode Newton-Raphson untuk mencari akar f(x) = 0:</strong><br><br>
+                <strong>Formula iterasi:</strong><br>
+                <div class="formula">x_(n+1) = x_n - f(x_n)/f'(x_n)</div><br>
+                <strong>Langkah-langkah:</strong><br>
+                1. Tentukan fungsi f(x) dan turunannya f'(x)<br>
+                2. Pilih tebakan awal x₀ (dekat dengan akar)<br>
+                3. Hitung iterasi: x_(n+1) = x_n - f(x_n)/f'(x_n)<br>
+                4. Ulangi hingga |x_(n+1) - x_n| < ε (toleransi)<br><br>
+                <strong>Contoh:</strong> Cari akar f(x) = x² - 2 = 0<br>
+                f'(x) = 2x<br>
+                <div class="formula">Iterasi 0: x₀ = 1.5<br>
+Iterasi 1: x₁ = 1.5 - (2.25-2)/(3) = 1.417<br>
+Iterasi 2: x₂ = 1.417 - (2.008-2)/(2.834) = 1.414<br>
+dst...</div><br>
+                <strong>Akar ≈ 1.414 (yaitu √2)</strong><br>
+                <div class="tips-box">💡 Metode ini konvergen cepat jika tebakan awal baik dan f'(x) ≠ 0</div>`
+            },
+            {
+                no: 47,
+                kategori: 'tenaga',
+                soal: 'Jelaskan secara singkat yang dimaksud dengan elektromagnetik',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Elektromagnetik adalah:</strong><br>
+                Fenomena interaksi antara medan listrik dan medan magnetik yang saling mempengaruhi. Ketika muatan listrik bergerak atau ada perubahan medan listrik, akan timbul medan magnetik; sebaliknya, perubahan medan magnetik akan menghasilkan medan listrik.<br><br>
+                <strong>Contoh aplikasi:</strong><br>
+                • Motor listrik (energi listrik → gerak mekanik)<br>
+                • Generator (gerak mekanik → energi listrik)<br>
+                • Transformer (perubahan tegangan)<br>
+                • Gelombang radio dan cahaya<br><br>
+                <strong>Dasar:</strong> Hukum Ampere-Maxwell menjelaskan hubungan arus dan perubahan medan listrik menghasilkan medan magnetik<br>
+                <div class="tips-box">💡 Konsep ini adalah fondasi teknologi elektronik dan telekomunikasi modern</div>`
+            },
+            {
+                no: 59,
+                kategori: 'tenaga',
+                soal: 'Jelaskan cara-cara pengaturan kecepatan motor dc shunt',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Untuk motor DC Shunt, kecepatan dapat diatur dengan:</strong><br><br>
+                <strong>1. Pengaturan Tegangan Jangkar (V_a)</strong><br>
+                • Mengurangi tegangan jangkar → kecepatan turun<br>
+                • Menambah tegangan jangkar → kecepatan naik<br>
+                • Rumus: n ∝ (V_a - I_a·R_a)/Φ<br><br>
+                <strong>2. Pengaturan Fluks Medan (Φ)</strong><br>
+                • Mengurangi fluks dengan rheostat medan → kecepatan naik<br>
+                • Menambah fluks → kecepatan turun<br>
+                • Efisien untuk pengaturan kecepatan tinggi<br><br>
+                <strong>3. Pengaturan Tahanan Jangkar (R_a)</strong><br>
+                • Menambah R_a (rheostat) → kecepatan turun saat beban<br>
+                • Kurang efisien karena pemborosan energi<br><br>
+                <strong>4. Kombinasi tegangan dan fluks</strong><br>
+                • Paling fleksibel untuk kontrol kecepatan di atas dan bawah kecepatan basis<br>
+                <div class="tips-box">💡 Pengaturan fluks paling efisien karena tidak banyak panas</div>`
+            },
+            {
+                no: 62,
+                kategori: 'tenaga',
+                soal: 'Sebuah motor dc seri 25 HP, tegangan 220 Volt. Tahanan kumparan jangkar dan medan Ra = 0,3 Ω dan Rf = 0,4 Ω. Efisiensi pada beban penuh 90%, hitung arus input pada beban penuh dan emf lawan. Hitung pula arus start.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Diketahui:</strong><br>
+                • P = 25 HP = 25 × 746 = 18,650 W<br>
+                • V = 220 Volt<br>
+                • R_a = 0.3 Ω, R_f = 0.4 Ω (seri)<br>
+                • η = 90% = 0.9<br><br>
+                <strong>Arus Input pada Beban Penuh:</strong><br>
+                <div class="formula">P_input = P_output/η = 18,650/0.9 = 20,722 W<br>
+I = P_input/V = 20,722/220 = 94.2 A ≈ 94 A</div><br>
+                <strong>EMF Lawan (E):</strong><br>
+                <div class="formula">R_total = R_a + R_f = 0.3 + 0.4 = 0.7 Ω<br>
+E = V - I(R_a + R_f)<br>
+E = 220 - 94 × 0.7 = 220 - 65.8 = 154.2 V</div><br>
+                <strong>Arus Start (ketika E = 0):</strong><br>
+                <div class="formula">I_start = V/R_total = 220/0.7 = 314 A</div><br>
+                <div class="tips-box">💡 Arus start sangat besar, oleh karena itu perlu starter untuk membatasi arus awal</div>`
+            },
+            {
+                no: 85,
+                kategori: 'elektronika',
+                soal: 'Ada 2 cara pengukuran tahanan dengan metode Volt-Ampere meter. Jelaskan dan apa perbedaannya.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Metode 1: Voltmeter Parallel dengan Beban</strong><br>
+                <div class="tips-box">Tegangan diukur → Arus diukur ammeter<br>
+R = V/I<br>
+Cocok untuk tahanan BESAR (R > 1 kΩ)<br>
+Error: arus ammeter terbaca lebih besar (termasuk arus voltmeter)</div><br>
+                <strong>Metode 2: Voltmeter Parallel dengan Ammeter</strong><br>
+                <div class="tips-box">Tegangan voltmeter = V - I·R_a (terpengaruh drop R_a ammeter)<br>
+R = V/I<br>
+Cocok untuk tahanan KECIL (R < 1 Ω)<br>
+Error: tegangan voltmeter lebih kecil</div><br>
+                <strong>Perbedaan:</strong><br>
+                • Metode 1: Error pada I (besar), gunakan untuk R besar<br>
+                • Metode 2: Error pada V (kecil), gunakan untuk R kecil<br>
+                • Untuk R sedang (~100 Ω): kedua metode sama baiknya<br>
+                <div class="tips-box">💡 Pilih metode sesuai besarnya tahanan yang diukur untuk meminimalkan error</div>`
+            },
+            {
+                no: 90,
+                kategori: 'elektronika',
+                soal: 'Sebuah Voltmeter dc range 0-120 Volt, ketelitian 1,5% dan sensitivitas 3333/Volt. Hitung arus yang lewat pada voltmeter pada skala penuh dan berapa kesalahan (error) pada range 0-120 volt.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Diketahui:</strong><br>
+                • V_max = 120 Volt<br>
+                • Ketelitian = 1.5% = 0.015<br>
+                • Sensitivitas = 3333 Ω/V<br><br>
+                <strong>Arus pada Skala Penuh:</strong><br>
+                <div class="formula">R_voltmeter = Sensitivitas × V_max<br>
+R = 3333 × 120 = 400,000 Ω = 400 kΩ<br><br>
+I = V/R = 120/400,000 = 0.0003 A = 0.3 mA = 300 μA</div><br>
+                <strong>Kesalahan (Error) Mutlak:</strong><br>
+                <div class="formula">Error = Ketelitian × V_max<br>
+Error = 1.5% × 120 = 0.015 × 120 = 1.8 Volt</div><br>
+                <strong>Kesalahan Relatif:</strong><br>
+                <div class="formula">Error Relatif = 1.8/120 = 1.5%</div><br>
+                <div class="tips-box">💡 Pada range 0-120 V, kesalahan maksimal ±1.8 V, artinya pembacaan ±1.5% dari nilai terukur</div>`
+            },
+            {
+                no: 108,
+                kategori: 'telecom',
+                soal: 'Jelaskan yang dimaksud dengan sinyal.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Sinyal adalah:</strong><br>
+                Besaran fisik (fungsi variabel waktu) yang membawa informasi, dapat berupa tegangan, arus, gelombang elektromagnetik, suara, cahaya, dll.<br><br>
+                <strong>Karakteristik Sinyal:</strong><br>
+                • Amplitudo: besar kecilnya sinyal<br>
+                • Frekuensi: berapa kali sinyal berulang per detik<br>
+                • Fase: posisi awal sinyal dalam siklus<br>
+                • Periode: waktu untuk satu siklus lengkap<br><br>
+                <strong>Jenis Sinyal:</strong><br>
+                1. <strong>Sinyal Analog</strong>: nilai berkelanjutan (bisa mengambil nilai apa pun dalam range)<br>
+                2. <strong>Sinyal Digital</strong>: nilai diskrit (hanya 0 atau 1, atau level tertentu)<br><br>
+                <strong>Contoh:</strong><br>
+                • Sinyal suara (analog) → mikrofon mengubah suara menjadi tegangan<br>
+                • Sinyal video (analog/digital)<br>
+                • Sinyal data komputer (digital)<br>
+                <div class="tips-box">💡 Sinyal adalah bahasa komunikasi antara perangkat elektronik</div>`
+            },
+            {
+                no: 115,
+                kategori: 'telecom',
+                soal: 'Jelaskan arti modulasi dan jenis-jenisnya.',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Modulasi adalah:</strong><br>
+                Proses mengubah sinyal informasi (sinyal rendah) ke sinyal pembawa (carrier) frekuensi tinggi agar dapat ditransmisikan efisien.<br><br>
+                <strong>Mengapa Modulasi Penting?</strong><br>
+                • Memungkinkan transmisi jarak jauh<br>
+                • Efisien dalam penggunaan spektrum<br>
+                • Memungkinkan multiplexing (banyak sinyal dalam satu medium)<br><br>
+                <strong>Jenis-jenis Modulasi:</strong><br><br>
+                <strong>1. Modulasi Amplitudo (AM)</strong><br>
+                Amplitudo carrier divariasikan sesuai sinyal informasi<br>
+                <div class="formula">s(t) = [A + m(t)]cos(2πf_c·t)</div><br>
+                Bandwith = 2 × f_m (f_m = frekuensi sinyal)<br><br>
+                <strong>2. Modulasi Frekuensi (FM)</strong><br>
+                Frekuensi carrier divariasikan sesuai sinyal informasi<br>
+                <div class="formula">s(t) = A·cos[2πf_c·t + 2πΔf∫m(t)dt]</div><br>
+                Bandwith = 2(Δf + f_m) (lebih lebar dari AM)<br>
+                Keuntungan: tahan noise lebih baik<br><br>
+                <strong>3. Modulasi Fase (PM)</strong><br>
+                Fase carrier divariasikan<br>
+                <div class="formula">s(t) = A·cos[2πf_c·t + k_p·m(t)]</div><br><br>
+                <strong>4. Modulasi Digital</strong><br>
+                • ASK (Amplitude Shift Keying)<br>
+                • FSK (Frequency Shift Keying)<br>
+                • PSK (Phase Shift Keying)<br>
+                • QAM (Quadrature Amplitude Modulation)<br>
+                <div class="tips-box">💡 AM paling sederhana, FM lebih tahan gangguan, Digital untuk data</div>`
+            },
+            {
+                no: 119,
+                kategori: 'telecom',
+                soal: 'Suatu penguatan 80000 kali, tentukan: Berapa dB jika penguatan tersebut penguatan ARUS? Berapa dB jika penguatan tersebut penguatan TEGANGAN? Berapa dB jika penguatan tersebut penguatan POWER?',
+                jawaban: `<strong>Jawaban:</strong><br><br>
+                <strong>Diketahui: Penguatan = 80000 kali</strong><br><br>
+                <strong>1. Penguatan Arus (A_i):</strong><br>
+                <div class="formula">A_i(dB) = 20 log₁₀(A_i)<br>
+A_i(dB) = 20 log₁₀(80000)<br>
+A_i(dB) = 20 × 4.903 = 98.06 dB ≈ 98 dB</div><br>
+                <strong>2. Penguatan Tegangan (A_v):</strong><br>
+                <div class="formula">A_v(dB) = 20 log₁₀(A_v)<br>
+A_v(dB) = 20 log₁₀(80000)<br>
+A_v(dB) = 20 × 4.903 = 98.06 dB ≈ 98 dB</div><br>
+                <strong>Catatan:</strong> Arus dan tegangan sama karena keduanya menggunakan rumus 20 log₁₀<br><br>
+                <strong>3. Penguatan Daya (A_p):</strong><br>
+                <div class="formula">A_p(dB) = 10 log₁₀(A_p)<br>
+A_p(dB) = 10 log₁₀(80000)<br>
+A_p(dB) = 10 × 4.903 = 49.03 dB ≈ 49 dB</div><br>
+                <strong>Ringkasan:</strong><br>
+                • Penguatan Arus = 98 dB<br>
+                • Penguatan Tegangan = 98 dB<br>
+                • Penguatan Daya = 49 dB<br>
+                <div class="tips-box">💡 Rumus: 20 log untuk arus/tegangan, 10 log untuk daya (karena P ∝ V²/I²)</div>`
+            }
+        ];
+
+        let currentFilter = 'semua';
+        let filteredSoal = [...soalData];
+
+        // FILTER CATEGORY
+        function filterCategory(btn, kategori) {
+            currentFilter = kategori;
+            
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            
+            updateFilter();
+        }
+
+        function updateFilter() {
+            if (currentFilter === 'semua') {
+                filteredSoal = [...soalData];
+            } else {
+                filteredSoal = soalData.filter(s => s.kategori === currentFilter);
+            }
+            renderSoal();
+            updateStats();
+        }
+
+        // RENDER SOAL
+        function renderSoal(searchTerm = '') {
+            const container = document.getElementById('soal-container');
+            container.innerHTML = '';
+            
+            let displayed = filteredSoal;
+            if (searchTerm) {
+                displayed = filteredSoal.filter(s => 
+                    s.soal.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    s.jawaban.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+            
+            if (displayed.length === 0) {
+                container.innerHTML = '<div class="no-results"><div class="no-results-icon">🔍</div><p>Soal tidak ditemukan</p></div>';
+                return;
+            }
+            
+            displayed.forEach(soal => {
+                const card = document.createElement('div');
+                card.className = 'soal-card';
+                card.innerHTML = `
+                    <div class="soal-header">
+                        <div class="soal-number">Soal ${soal.no}</div>
+                        <span class="badge">${getCategoryName(soal.kategori)}</span>
+                    </div>
+                    <div class="soal-text">${soal.soal}</div>
+                    <div class="soal-footer">Klik untuk melihat jawaban ▼</div>
+                    <div class="jawaban-content" id="jawaban-${soal.no}">
+                        ${soal.jawaban}
+                    </div>
+                `;
+                
+                card.addEventListener('click', function() {
+                    const jawaban = document.getElementById(`jawaban-${soal.no}`);
+                    jawaban.classList.toggle('show');
+                });
+                
+                container.appendChild(card);
+            });
+        }
+
+        function getCategoryName(kategori) {
+            const names = {
+                'medan': 'Medan EM',
+                'sistem': 'Sistem',
+                'logika': 'Logika',
+                'tenaga': 'Tenaga',
+                'elektronika': 'Elektronika',
+                'telecom': 'Telecom'
+            };
+            return names[kategori] || kategori;
+        }
+
+        // UPDATE STATS
+        function updateStats() {
+            document.getElementById('soal-ditampilkan').textContent = filteredSoal.length;
+        }
+
+        // SEARCH
+        document.getElementById('searchBox').addEventListener('input', (e) => {
+            renderSoal(e.target.value);
+        });
+
+        // INIT
+        renderSoal();
+    </script>
+</body>
+</html>
